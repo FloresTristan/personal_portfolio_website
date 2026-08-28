@@ -9,7 +9,7 @@ module.exports = {
   },
   plugins: [require("daisyui")],
   daisyui:{
-    themes: ["luxury", "cupcake", "lofi", "cupcake","garden"]
+    themes: ["luxury", "garden"]
   }
 }
 

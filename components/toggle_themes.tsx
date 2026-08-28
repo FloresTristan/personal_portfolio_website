@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -38,7 +39,7 @@ export default function ThemeToggle() {
       className="btn border rounded-full opacity-100 duration-200 transition-all border-base-200"
       aria-label="Toggle Theme"
     >
-      {theme === "light" ? "🌙" : "☀️"}
+      {theme === "light" ? <FiMoon /> : <FiSun />}
     </button>
   );
 }

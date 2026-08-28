@@ -1,33 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { VscGithub } from "react-icons/vsc";
 import { LiaFacebook } from "react-icons/lia";
 import { SiGoogle } from "react-icons/si";
 import { TiSocialLinkedinCircular } from "react-icons/ti";
+import { FiDownload } from "react-icons/fi";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 export default function Header() {
-  const [activeSection, setActiveSection] = useState("");
-
-  useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-    };
-  }, []);
+  const activeSection = useActiveSection();
 
   return (
     <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
@@ -37,7 +18,7 @@ export default function Header() {
             <div className="rounded-full bg-base-300 border border-primary">
               <img
                 // src="https://img.daisyui.com/images/profile/demo/gordon@192.webp"
-                src="./profile/profile.png"
+                src="./profile/profile.jpg"
                 alt="Profile"
               />
             </div>
@@ -90,48 +71,59 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <div className="mt-6">
-          </div>
         </nav>
+
+        <div className="flex justify-center md:justify-start">
+          <a
+            href="/resume/Michael_Flores_Resume_Software_Developer.pdf"
+            download
+            className="btn btn-primary mt-8 gap-2"
+          >
+            <FiDownload className="w-4 h-4" />
+            Download Resume
+          </a>
+        </div>
       </div>
 
-      <ul className="ml-1 mt-8 flex items-center">
-        <li className="mr-5 shrink-0 text-xs">
-          <a
-            className="block hover:text-primary"
-            href="mailto:michaeltristanflores646@gmail.com"
-          >
-            <span className="sr-only">Gmail</span>
-            <SiGoogle className="w-6 h-6" />
-          </a>
-        </li>
-        <li className="mr-5 shrink-0 text-xs">
-          <a
-            className="block hover:text-primary"
-            href="https://www.linkedin.com/in/michael-tristan-flores"
-          >
-            <span className="sr-only">LinkedIn</span>
-            <TiSocialLinkedinCircular className="w-9 h-9" />
-          </a>
-        </li>
-        <li className="mr-5 shrink-0 text-xs">
-          <a
-            className="block hover:text-primary"
-            href="https://github.com/FloresTristan"
-          >
-            <span className="sr-only">Github</span>
-            <VscGithub className="w-7 h-7" />
-          </a>
-        </li>
-        <li className="mr-5 shrink-0 text-xs">
-          <a
-            className="block hover:text-primary"
-            href="https://facebook.com/michaeltristan.flores"
-          >
-            <span className="sr-only">FaceBook</span>
-            <LiaFacebook className="w-9 h-9" />
-          </a>
-        </li>
+      <ul className="mt-8 flex items-center justify-center md:ml-1 md:justify-start">
+        {/* <div className="flex items-center"> */}
+          <li className="m-1 md:m-0 md:mr-5 shrink-0 text-xs">
+            <a
+              className="block hover:text-primary transition-colors duration-200"
+              href="mailto:michaeltristanflores646@gmail.com"
+            >
+              <span className="sr-only">Gmail</span>
+              <SiGoogle className="w-6 h-6" />
+            </a>
+          </li>
+          <li className="m-1 md:m-0 md:mr-5 shrink-0 text-xs">
+            <a
+              className="block hover:text-primary transition-colors duration-200"
+              href="https://www.linkedin.com/in/michael-tristan-flores"
+            >
+              <span className="sr-only">LinkedIn</span>
+              <TiSocialLinkedinCircular className="w-9 h-9" />
+            </a>
+          </li>
+          <li className="m-1 md:m-0 md:mr-5 shrink-0 text-xs">
+            <a
+              className="block hover:text-primary transition-colors duration-200"
+              href="https://github.com/FloresTristan"
+            >
+              <span className="sr-only">Github</span>
+              <VscGithub className="w-7 h-7" />
+            </a>
+          </li>
+          <li className="m-1 md:m-0 md:mr-5 shrink-0 text-xs">
+            <a
+              className="block hover:text-primary transition-colors duration-200"
+              href="https://facebook.com/michaeltristan.flores"
+            >
+              <span className="sr-only">FaceBook</span>
+              <LiaFacebook className="w-9 h-9" />
+            </a>
+          </li>
+        {/* </div> */}
       </ul>
     </header>
   );

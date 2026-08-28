@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import ThemeToggle from "@/components/toggle_themes";
+import TopBar from "@/components/top_bar";
 
 export const metadata: Metadata = {
   title: "Michael Flores",
@@ -17,9 +17,7 @@ export default function RootLayout({
       <body
         className={`antialiased`}
       >
-        <div className="sticky z-50 top-2 px-4 md:top-5 md:px-10 flex justify-end md:justify-start">
-          <ThemeToggle/>
-        </div>
+        <TopBar/>
         {children}
       </body>
     </html>

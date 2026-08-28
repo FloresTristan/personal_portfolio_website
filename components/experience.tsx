@@ -8,9 +8,19 @@ interface ExperienceItem {
   company: string;
   period: string;
   description: string;
+  current?: boolean;
 }
 
 const experience: ExperienceItem[] = [
+  {
+    id: 4,
+    role: "Web Application Developer",
+    company: "Mata Technologies",
+    period: "2025 - Present",
+    current: true,
+    description:
+      "Building and maintaining ReactJS/Next.js features end-to-end, refactoring existing code for performance, and debugging production issues across the frontend, API, and database layers. Designing and integrating RESTful APIs, deploying to AWS Lightsail, and collaborating within an agile team based in Cebu City.",
+  },
   {
     id: 1,
     role: "Contract Web Developer",
@@ -51,8 +61,11 @@ export default function ExperienceSection() {
             className="flex flex-col md:flex-row md:items-center md:gap-8"
           >
             {/* Date Range */}
-            <div className="md:w-1/4 text-sm  font-mono uppercase tracking-wide mb-2 md:mb-0">
+            <div className="md:w-1/4 flex items-center gap-2 text-sm font-mono uppercase tracking-wide mb-2 md:mb-0">
               {item.period}
+              {/* {item.current && (
+                <span className="badge badge-primary badge-sm">Current</span>
+              )} */}
             </div>
 
             {/* Content */}

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 interface Repo {
@@ -13,14 +12,26 @@ interface Repo {
   language: string | null; // ✅ add language field
 }
 
+const ITEMS_PER_PAGE = 10;
+
 export default function AllProjectsPage() {
   const [repos, setRepos] = useState<Repo[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     fetch("https://api.github.com/users/FloresTristan/repos")
       .then((res) => res.json())
-      .then(setRepos);
+      .then((data) => {
+        setRepos(data);
+        setCurrentPage(1);
+      });
   }, []);
+
+  const totalPages = Math.ceil(repos.length / ITEMS_PER_PAGE);
+  const paginatedRepos = repos.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   return (
     <motion.main
@@ -29,13 +40,10 @@ export default function AllProjectsPage() {
       transition={{ duration: 0.5 }}
       className="max-w-6xl mx-auto p-5"
     >
-      <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-        <h1 className="text-3xl font-bold text-center sm:text-left">
+      <div className="flex justify-center mb-6">
+        <h1 className="text-3xl font-bold text-center">
           All Project Repos
         </h1>
-        <Link href="/" className="btn btn-outline btn-primary">
-          ← Back to Home
-        </Link>
       </div>
 
       <div className="overflow-x-auto">
@@ -54,7 +62,7 @@ export default function AllProjectsPage() {
             </tr>
           </thead>
           <tbody>
-            {repos.map((repo) => (
+            {paginatedRepos.map((repo) => (
               <motion.tr key={repo.id} className="hover">
                 <td className="font-bold break-words">{repo.name}</td>
                 <td className="whitespace-pre-wrap break-words">
@@ -82,6 +90,38 @@ export default function AllProjectsPage() {
           </tbody>
         </motion.table>
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center mt-6">
+          <div className="join">
+            <button
+              className="join-item btn btn-sm"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((p) => p - 1)}
+            >
+              «
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                className={`join-item btn btn-sm ${
+                  page === currentPage ? "btn-active" : ""
+                }`}
+                onClick={() => setCurrentPage(page)}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              className="join-item btn btn-sm"
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage((p) => p + 1)}
+            >
+              »
+            </button>
+          </div>
+        </div>
+      )}
     </motion.main>
   );
 }
